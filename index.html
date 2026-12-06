@@ -25,10 +25,14 @@ button:focus-visible{outline:3px solid var(--amp);outline-offset:2px}
 <body>
 
 <style>
+.nav{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;padding:14px max(4vw,14px) 0}
+.nav a{padding:8px 14px;border-radius:999px;border:2px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
+.nav a[aria-current]{background:var(--blue);border-color:var(--blue);color:#fff}
 .top{max-width:1240px;margin:0 auto;padding-bottom:0}
 .top h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:0 0 6px;font-weight:900;text-wrap:balance}
 .top p{margin:0;color:var(--soft);max-width:62ch}
 </style>
+<nav class="nav" aria-label="關卡"><a href="index.html" aria-current="page">第一關 組裝電動機</a><a href="level2.html">第二關 改變轉動方向</a></nav>
 <header class="band top">
   <h1>電動機第一關：讓線圈轉起來</h1>
   <p>放電池、接導線、架上圓形線圈，用砂紙刮掉引線半邊的漆，再把電磁鐵放到線圈正下方並打開開關。看線圈轉動時，電流一下通、一下斷。</p>
