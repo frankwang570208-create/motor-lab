@@ -137,10 +137,22 @@ button:focus-visible{outline:3px solid var(--amp);outline-offset:2px}
 <style>
 .why{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;padding-top:0}
 .why div{border-top:4px solid var(--cu);padding-top:10px}
-.why h3{margin:0 0 4px;font-size:17px}.why p{margin:0;color:var(--soft)}
+.why h3{margin:0 0 4px;font-size:17px}
+.tips{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin:0;font-size:clamp(24px,4vw,32px);font-weight:900}
+.tips svg{width:56px;height:56px;flex:none;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px) rotate(-4deg)}}.why p{margin:0;color:var(--soft)}
 .why div:last-child{border-color:var(--field)}
 </style>
 <section class="band why">
+  <h2 class="tips"><svg viewBox="0 0 64 64" aria-hidden="true">
+    <path d="M32 6c-12 0-20 8.6-20 19.4 0 7.2 3.8 11.6 7 15 2 2.1 3 4.2 3 6.6h20c0-2.4 1-4.5 3-6.6 3.2-3.4 7-7.8 7-15C52 14.6 44 6 32 6z" fill="#ffd43b" stroke="#e0a800" stroke-width="2.5"/>
+    <path d="M22 50h20v4a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4z" fill="#8a94ad"/><path d="M22 53h20" stroke="#6b7487" stroke-width="2"/>
+    <circle cx="25" cy="27" r="3" fill="#14203f"/><circle cx="39" cy="27" r="3" fill="#14203f"/>
+    <circle cx="26" cy="26" r="1" fill="#fff"/><circle cx="40" cy="26" r="1" fill="#fff"/>
+    <ellipse cx="20" cy="33" rx="3.5" ry="2.2" fill="#ff8a8a" opacity=".8"/><ellipse cx="44" cy="33" rx="3.5" ry="2.2" fill="#ff8a8a" opacity=".8"/>
+    <path d="M27 34q5 5 10 0" fill="none" stroke="#14203f" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M54 8l3-3M58 18h4M8 8L5 5M6 18H2" stroke="#ffcc00" stroke-width="3" stroke-linecap="round"/>
+  </svg>王老師小提醒</h2>
   <div><h3>迴路要接成一圈</h3><p>電池正極、導線、支架、線圈、另一根支架、導線、電池負極，中間斷一處電流就過不去。</p></div>
   <div><h3>不能直接接回電池</h3><p>兩條導線接到同一根支架，電流不經過線圈就回去，這是短路，電池會發燙。</p></div>
   <div><h3>左端全刮、右端刮半邊</h3><p>漆是絕緣的。右端只刮半邊，線圈每轉一圈只有半圈通電，受力方向一致，另外半圈靠慣性轉過去，才會一直轉。</p></div>
