@@ -251,21 +251,21 @@ function render(){
     s+=`<rect x="${x-6}" y="${CY}" width="12" height="${PB-CY}" rx="3" fill="url(#cu)"/>
     <path d="M${x-12} ${CY+2} A12 12 0 0 0 ${x+12} ${CY+2}" fill="none" stroke="url(#cu)" stroke-width="5"/>`;}
   // 電磁鐵（自己的電池盒，盒上顯示正負極）
-  let wind='';for(let y=364;y<=396;y+=6)wind+=`<rect x="539" y="${y}" width="42" height="4" rx="2" fill="#c8742c"/>`;
-  s+=`<rect x="544" y="358" width="32" height="44" fill="url(#fe)"/>${wind}
-  <rect x="542" y="350" width="36" height="12" rx="2" fill="${col}"/>
-  <text x="560" y="361" text-anchor="middle" fill="#fff" font-size="10" font-weight="900">${N?'N':'S'}</text>
+  let wind='';for(let y=350;y<=396;y+=6)wind+=`<rect x="530" y="${y}" width="60" height="4" rx="2" fill="#c8742c"/>`;
+  s+=`<rect x="536" y="342" width="48" height="60" fill="url(#fe)"/>${wind}
+  <rect x="533" y="334" width="54" height="13" rx="2" fill="${col}"/>
+  <text x="560" y="345" text-anchor="middle" fill="#fff" font-size="12" font-weight="900">${N?'N':'S'}</text>
   <rect x="598" y="368" width="56" height="34" rx="6" fill="#2b3a63"/>
-  <path d="M581 380H598M581 392H598" stroke="#c8742c" stroke-width="3"/>
+  <path d="M590 380H598M590 392H598" stroke="#c8742c" stroke-width="3"/>
   <rect x="606" y="377" width="40" height="16" rx="3" fill="#d9a62b"/>
   <text x="${N?612:640}" y="389" text-anchor="middle" fill="#14203f" font-size="12" font-weight="900">+</text>
   <text x="${N?640:612}" y="389" text-anchor="middle" fill="#14203f" font-size="12" font-weight="900">−</text>`;
   if(st.power){
     const up=N?'':' transform="rotate(180 0 0)"';
     s+=`<g fill="none" stroke="var(--field)" stroke-width="2" stroke-dasharray="4 5" opacity=".8" pointer-events="none">
-      <path d="${N?'M550 350 C525 300 480 320 490 390':'M490 390 C480 320 525 300 550 350'}" marker-end="url(#af)"/>
-      <path d="${N?'M570 350 C595 300 640 320 630 390':'M630 390 C640 320 595 300 570 350'}" marker-end="url(#af)"/>
-      <path d="${N?'M560 350 V190':'M560 190 V350'}" marker-end="url(#af)"/></g>`;
+      <path d="${N?'M545 334 C515 290 478 320 488 392':'M488 392 C478 320 515 290 545 334'}" marker-end="url(#af)"/>
+      <path d="${N?'M575 334 C605 290 642 320 632 392':'M632 392 C642 320 605 290 575 334'}" marker-end="url(#af)"/>
+      <path d="${N?'M560 334 V190':'M560 190 V334'}" marker-end="url(#af)"/></g>`;
   }
   // 導線：電池左端接支架 A、右端接支架 B
   for(const [tx,px] of [[180,POST.A],[340,POST.B]]){const plus=(tx===180)===pl;

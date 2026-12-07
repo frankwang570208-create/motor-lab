@@ -338,21 +338,21 @@ function render(){
     if(st.step===2&&st.pend&&!st.wires.some(w=>w.post===k))s+=lit(x-18,CY-10,36,PB-CY+20,true);
   }
   if(st.step===5){
-    s+=`<rect x="538" y="350" width="44" height="52" rx="4" fill="none" stroke="var(--soft)" stroke-width="2" stroke-dasharray="6 5"/>
+    s+=`<rect x="528" y="332" width="64" height="70" rx="4" fill="none" stroke="var(--soft)" stroke-width="2" stroke-dasharray="6 5"/>
     <rect x="598" y="368" width="56" height="34" rx="6" fill="none" stroke="var(--soft)" stroke-width="2" stroke-dasharray="6 5"/>`+lit(526,334,134,72,st.tool==='mag');
   }
   if(st.mag){
-    let wind='';for(let y=364;y<=396;y+=6)wind+=`<rect x="539" y="${y}" width="42" height="4" rx="2" fill="#c8742c"/>`;
-    s+=`<rect x="544" y="358" width="32" height="44" fill="url(#fe)"/>${wind}
-    <rect x="542" y="352" width="36" height="10" rx="2" fill="${st.on?'#d64545':'#9aa3b5'}"/>
+    let wind='';for(let y=350;y<=396;y+=6)wind+=`<rect x="530" y="${y}" width="60" height="4" rx="2" fill="#c8742c"/>`;
+    s+=`<rect x="536" y="342" width="48" height="60" fill="url(#fe)"/>${wind}
+    <rect x="533" y="334" width="54" height="13" rx="2" fill="${st.on?'#d64545':'#9aa3b5'}"/>
     <rect x="598" y="368" width="56" height="34" rx="6" fill="#2b3a63"/>
-    <path d="M581 380H598M581 392H598" stroke="#c8742c" stroke-width="3"/>
+    <path d="M590 380H598M590 392H598" stroke="#c8742c" stroke-width="3"/>
     <circle cx="${SW.x}" cy="${SW.y}" r="9" fill="${st.on?'#1f9d55':'#5b6787'}"/>
     <line x1="${SW.x}" y1="${SW.y}" x2="${SW.x+(st.on?14:-14)}" y2="${SW.y-14}" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
     <text x="${SW.x}" y="${SW.y+12}" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">${st.on?'開':'關'}</text>`;
-    if(st.on)s+=`<text x="560" y="361" text-anchor="middle" fill="#fff" font-size="10" font-weight="900">N</text>
+    if(st.on)s+=`<text x="560" y="345" text-anchor="middle" fill="#fff" font-size="12" font-weight="900">N</text>
     <g fill="none" stroke="var(--field)" stroke-width="2" stroke-dasharray="4 5" opacity=".75" pointer-events="none">
-      <path d="M550 352 C525 300 480 320 490 390"/><path d="M570 352 C595 300 640 320 630 390"/><path d="M560 352 V200"/>
+      <path d="M545 334 C515 290 478 320 488 392"/><path d="M575 334 C605 290 642 320 632 392"/><path d="M560 334 V200"/>
     </g>`;
     if(st.step===6&&L)s+=`<circle cx="${SW.x}" cy="${SW.y}" r="22" fill="var(--amp)" opacity=".4" class="glow" pointer-events="none"/>`;
   }
