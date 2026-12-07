@@ -64,4 +64,5 @@
 
 - `index.html`：第一關模擬器
 - `level2.html`：第二關模擬器
+- `PROMPTS.md`：製作這兩關的整理後提示詞，可以直接複製重用
 - 兩頁都是單一檔案（HTML、CSS、JavaScript 都在裡面），頁首可以互相切換
