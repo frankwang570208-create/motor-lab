@@ -180,7 +180,10 @@ function newRun(){
 }
 
 /* ---------- 操作 ---------- */
-function power(){st.power=!st.power;render();
+function power(){st.power=!st.power;
+  // 萬一線圈停在有漆的位置，像真的實驗一樣用手輕輕撥一下
+  if(st.power&&Math.abs(w)<.02&&Math.cos(ang)<=.2)w=dir()*.05;
+  render();
   say(st.power?'電源打開了！線圈被推一下，越轉越快。等它轉穩，再看「從右側看」的箭頭。':'電源關掉了，線圈靠慣性慢慢停下來。')}
 function flipBatt(){
   if(st.power&&!warned){warned=true;say('提醒：真的做實驗時，要先關掉電源再換電池喔！這次先幫你換好了，看看線圈會怎樣。')}
@@ -349,7 +352,7 @@ function live(){
   const il=$('il');if(il){il.textContent=!st.power?'電源關閉':c>0?'裸銅接觸：通電':'漆碰到：斷電';il.setAttribute('fill',on?'#1f9d55':'#d64545')}
   // 從右側看：線圈變成一條線繞著軸轉，順時針為正
   set('dl','transform',`rotate(${ang*180/Math.PI} ${INS.D.x} ${INS.D.y})`);
-  const da=$('da'),dt=$('dt'),moving=Math.abs(w)>.01;
+  const da=$('da'),dt=$('dt'),moving=Math.abs(w)>.015;
   if(da){da.style.display=moving?'':'none';da.setAttribute('transform',w<0?`translate(${2*INS.D.x} 0) scale(-1 1)`:'')}
   if(dt)dt.textContent=moving?(w>0?'順時針 ↻':'逆時針 ↺'):'停止';
 }
@@ -358,7 +361,10 @@ function live(){
 function spin(){
   if(st){
     if(st.power){if(Math.cos(ang)>0)w+=dir()*.0016*(.35+Math.abs(Math.sin(ang)));w*=.992}
-    else{w*=.985;if(Math.abs(w)<.0006)w=0}
+    else{w*=.985;
+      // 關電源後讓線圈停在「裸銅碰支架」的位置，下次打開才通得了電
+      if(Math.abs(w)<.012&&Math.cos(ang)<=0)w=(Math.sign(w)||1)*.012;
+      else if(Math.abs(w)<.0006)w=0}
     w=Math.max(-.11,Math.min(.11,w));ang+=w;live();
   }
   requestAnimationFrame(spin);
